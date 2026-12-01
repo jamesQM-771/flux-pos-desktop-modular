@@ -1,0 +1,40 @@
+=====================================================
+   COMO GENERAR EL INSTALADOR .EXE
+   Flux POS v1.0
+=====================================================
+
+REQUISITOS (hacer una sola vez)
+---------------------------------
+1. Node.js 18+ instalado
+
+GENERAR EL .EXE
+---------------------------------
+Opcion A (mas facil):
+   Doble clic en CONSTRUIR_EXE.bat
+
+Opcion B (manual en cmd):
+   npm install
+   npm run build
+
+RESULTADO
+---------------------------------
+El instalador queda en:
+   dist\Flux-POS-Setup-1.0.0.exe
+
+ICONO PERSONALIZADO (opcional)
+---------------------------------
+- Crea un archivo icon.ico (256x256 px)
+- Ponlo en la carpeta build-assets/
+- Gratis en: https://favicon.io/favicon-generator/
+
+DONDE SE GUARDAN LOS DATOS
+---------------------------------
+En la PC donde se instale, los datos quedan en:
+   C:\Users\[usuario]\AppData\Roaming\flux-pos\
+
+COPIA DE SEGURIDAD
+---------------------------------
+Copia el archivo fluxpos.json regularmente.
+Es todo lo que necesitas para restaurar el sistema.
+
+=====================================================

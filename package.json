@@ -1,0 +1,71 @@
+{
+  "name": "flux-pos-modular",
+  "version": "1.0.1",
+  "description": "Sistema POS universal para cualquier negocio",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "server": "node server/index.js",
+    "electron": "electron .",
+    "dev": "concurrently \"node server/index.js\" \"wait-on http://localhost:3001 && electron .\"",
+    "build": "electron-builder --win --x64",
+    "build:dir": "electron-builder --win --x64 --dir"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "lowdb": "^1.0.0",
+    "morgan": "^1.10.0",
+    "uuid": "^9.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.9.1",
+    "png-to-ico": "^3.0.1",
+    "wait-on": "^7.2.0"
+  },
+  "build": {
+    "asar": false,
+    "appId": "com.flux.pos.modular",
+    "productName": "Flux POS MODULAR",
+    "copyright": "Flux Distribuidora",
+    "icon": "build-assets/icon.ico",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build-assets"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "database/**/*",
+      "public/**/*",
+      "build-assets/icon.ico",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build-assets/icon.ico",
+      "artifactName": "Flux-POS-MODULAR-Setup-${version}.exe",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "include": "build-assets/installer.nsh",
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Flux POS MODULAR",
+      "installerIcon": "build-assets/icon.ico",
+      "uninstallerIcon": "build-assets/icon.ico",
+      "installerHeaderIcon": "build-assets/icon.ico"
+    }
+  }
+}

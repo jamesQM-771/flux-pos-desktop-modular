@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build output (electron-builder)
+dist/
+
+# Secrets / entorno local (mantener solo .env.example en el proyecto)
+.env
+
+# Logs y depuraciÃ³n
+*.log
+npm-debug.log*
+
+# SO / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Respaldos generados en tiempo de ejecución
+database/backups/
+
+# Configuración local de herramientas
+.claude/

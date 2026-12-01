@@ -1,0 +1,8 @@
+Coloca aqui el icono del programa:
+- Archivo: icon.ico
+- Tamaño recomendado: 256x256 px
+- Puedes crear uno gratis en: https://www.icoconverter.com/
+  o en: https://favicon.io/favicon-generator/
+
+Si no tienes icono, electron-builder usara el icono por defecto.
+Simplemente borra la referencia a installerIcon en package.json.
