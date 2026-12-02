@@ -1,0 +1,21 @@
+FAIL tests/unit/safe-file-sync.test.js
+  ● Test suite failed to run
+
+    Cannot find module '../../database/safe-file-sync' from 'tests/unit/safe-file-sync.test.js'
+
+    [0m [90m 4 |[39m [36mconst[39m os [33m=[39m require([32m'os'[39m)[33m;[39m
+     [90m 5 |[39m [36mconst[39m path [33m=[39m require([32m'path'[39m)[33m;[39m
+    [31m[1m>[22m[39m[90m 6 |[39m [36mconst[39m [33mSafeFileSync[39m [33m=[39m require([32m'../../database/safe-file-sync'[39m)[33m;[39m
+     [90m   |[39m                      [31m[1m^[22m[39m
+     [90m 7 |[39m
+     [90m 8 |[39m [36mlet[39m dir[33m;[39m
+     [90m 9 |[39m [36mlet[39m dbFile[33m;[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (tests/unit/safe-file-sync.test.js:6:22)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        2.561 s
+Ran all test suites matching /tests\\unit\\safe-file-sync.test.js/i.
