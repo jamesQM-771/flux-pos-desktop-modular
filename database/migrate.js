@@ -4,7 +4,7 @@
  */
 
 const low = require('lowdb');
-const FileSync = require('lowdb/adapters/FileSync');
+const SafeFileSync = require('./safe-file-sync');
 const bcrypt = require('bcryptjs');
 const path = require('path');
 
@@ -12,7 +12,7 @@ const DB_PATH = process.env.DB_PATH || path.join(__dirname, 'fluxpos.json');
 const INSTALL_TYPE = process.env.INSTALL_TYPE || 'clean';
 
 function initDatabase() {
-  const adapter = new FileSync(DB_PATH);
+  const adapter = new SafeFileSync(DB_PATH);
   const db = low(adapter);
   db.defaults({
     users: [], customers: [], suppliers: [], products: [],
