@@ -1,5 +1,10 @@
+const crypto = require('crypto');
 const jwt = require('jsonwebtoken');
-const JWT_SECRET = process.env.JWT_SECRET || 'flux_pos_secret_2024';
+// Sin secreto en el código (DEF-05): se toma de .env o se genera uno aleatorio por arranque.
+// shortcut: con el secreto aleatorio las sesiones se cierran al reiniciar la app; definir JWT_SECRET en .env para mantenerlas.
+const JWT_SECRET = process.env.JWT_SECRET || crypto.randomBytes(32).toString('hex');
+const MIN_PASSWORD_LENGTH = 6;
+const ROLES = ['admin', 'warehouse', 'seller'];
 
 function authenticate(req, res, next) {
   const token = req.headers.authorization?.split(' ')[1];
@@ -21,4 +26,4 @@ function authorize(...roles) {
   };
 }
 
-module.exports = { authenticate, authorize, JWT_SECRET };
+module.exports = { authenticate, authorize, JWT_SECRET, MIN_PASSWORD_LENGTH, ROLES };

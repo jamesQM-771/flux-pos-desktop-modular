@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
-const { authenticate, JWT_SECRET } = require('../middleware/auth');
+const { authenticate, JWT_SECRET, MIN_PASSWORD_LENGTH } = require('../middleware/auth');
 
 router.post('/login', (req, res) => {
   const db = req.app.locals.db;
@@ -25,6 +25,8 @@ router.get('/me', authenticate, (req, res) => {
 router.post('/change-password', authenticate, (req, res) => {
   const db = req.app.locals.db;
   const { current_password, new_password } = req.body;
+  if (typeof new_password !== 'string' || new_password.length < MIN_PASSWORD_LENGTH)
+    return res.status(400).json({ success:false, error:'La nueva contrasena debe tener al menos ' + MIN_PASSWORD_LENGTH + ' caracteres' });
   const user = db.get('users').find({ id:req.user.id }).value();
   if (!user) return res.status(404).json({ success:false, error:'Usuario no encontrado' });
   if (!bcrypt.compareSync(current_password, user.password_hash))
