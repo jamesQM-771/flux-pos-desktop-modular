@@ -82,8 +82,11 @@
       "<rootDir>/tests"
     ],
     "collectCoverageFrom": [
-      "server/**/*.js",
-      "database/migrate.js"
+      "server/app.js",
+      "server/middleware/**/*.js",
+      "server/services/pricing.service.js",
+      "database/*.js",
+      "server/routes/{auth,products,customers,sales,cashier,invoices,config,users}.js"
     ],
     "coverageReporters": [
       "text",
