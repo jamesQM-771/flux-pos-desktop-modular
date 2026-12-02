@@ -1,5 +1,5 @@
 // Pruebas de sistema / aceptación (C5): cada describe es un escenario derivado de un requisito
-// funcional (RF) y recorre la API completa como lo haría la interfaz. Ver docs/pruebas/casos-aceptacion.md.
+// funcional (RF) y recorre la API completa como lo haría la interfaz. Ver docs/codificacion-y-pruebas/pruebas/casos-aceptacion-y-trazabilidad.md.
 jest.mock('../../server/services/backup-service', () => ({
   ejecutarBackup: jest.fn(),
   limpiarBackupsViejos: jest.fn(),

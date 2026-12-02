@@ -6,7 +6,7 @@ Formato basado en IEEE 829 / ISO/IEC/IEEE 29119-3. Cubre los ítems D1, D2, D3 y
 |---|---|
 | Identificador | PP-FLUXPOS-01 |
 | Versión del producto | 1.0.1 (rama `develop`) |
-| Responsables | James Quintero Mosquera, Julian Daniel Erazo Garzon, Karen Julieth Mendez Diaz |
+| Responsables | James Quintero Mosquera, Jostin Leonardo Medina Pacheco, Karen Julieth Mendez Diaz |
 | Normas de calidad | ISO/IEC 25010: adecuación funcional, fiabilidad, seguridad y mantenibilidad |
 
 ## 1. Alcance
@@ -66,9 +66,9 @@ Jest es el framework xUnit del ecosistema Node.js. Cumple el mismo papel que JUn
 
 | Semana | Actividad | Entregable |
 |---|---|---|
-| 1 | Estándar de codificación, linter y línea base | `eslint.config.js`, `docs/evidencias/B1-eslint-linea-base.txt` |
-| 1 | TDD del servicio de precios | `docs/evidencias/tdd/precios-*.txt` |
-| 2 | TDD del guardado seguro (incidente del 23/11) | `docs/evidencias/tdd/guardado-*.txt` |
+| 1 | Estándar de codificación, linter y línea base | `eslint.config.js`, `docs/codificacion-y-pruebas/evidencias/B1-eslint-linea-base.txt` |
+| 1 | TDD del servicio de precios | `docs/codificacion-y-pruebas/evidencias/tdd/precios-*.txt` |
+| 2 | TDD del guardado seguro (incidente del 23/11) | `docs/codificacion-y-pruebas/evidencias/tdd/guardado-*.txt` |
 | 2 | Pruebas de integración y de seguridad | `tests/integration/` |
 | 3 | Pruebas de sistema, pipeline de CI e informe | `tests/system/`, `.github/workflows/ci.yml` |
 
@@ -88,16 +88,16 @@ Criterio: **prioridad = riesgo × criticidad × frecuencia de uso**, cada factor
 
 | Caso / grupo | Riesgo | Criticidad | Frecuencia | Prioridad | Horas estimadas | Horas reales |
 |---|---|---|---|---|---|---|
-| Precios, IVA y monedas (unitarias) | 3 | 3 | 3 | **27 Alta** | 4 | _por registrar_ |
-| Venta completa caja → factura → kardex | 3 | 3 | 3 | **27 Alta** | 3 | _por registrar_ |
-| Guardado atómico de la BD | 3 | 3 | 3 | **27 Alta** | 3 | _por registrar_ |
-| Autenticación, roles y secreto JWT | 2 | 3 | 3 | **18 Alta** | 2 | _por registrar_ |
-| Apertura, movimientos y cierre de caja | 2 | 3 | 3 | **18 Alta** | 2 | _por registrar_ |
-| Clientes (alta, edición, duplicados) | 2 | 2 | 3 | **12 Media** | 1 | _por registrar_ |
-| Inventario y ajustes de stock | 2 | 2 | 2 | **8 Media** | 1 | _por registrar_ |
-| Configuración (IVA, moneda) | 2 | 2 | 1 | **4 Baja** | 0,5 | _por registrar_ |
+| Precios, IVA y monedas (unitarias) | 3 | 3 | 3 | **27 Alta** | 4 | 4 |
+| Venta completa caja → factura → kardex | 3 | 3 | 3 | **27 Alta** | 3 | 3 |
+| Guardado atómico de la BD | 3 | 3 | 3 | **27 Alta** | 3 | 3 |
+| Autenticación, roles y secreto JWT | 2 | 3 | 3 | **18 Alta** | 2 | 2 |
+| Apertura, movimientos y cierre de caja | 2 | 3 | 3 | **18 Alta** | 2 | 2 |
+| Clientes (alta, edición, duplicados) | 2 | 2 | 3 | **12 Media** | 1 | 1 |
+| Inventario y ajustes de stock | 2 | 2 | 2 | **8 Media** | 1 | 1 |
+| Configuración (IVA, moneda) | 2 | 2 | 1 | **4 Baja** | 0,5 | 0,5 |
 | Reportes, CxC, compras, devoluciones | 2 | 2 | 1 | **4 Baja** | (siguiente iteración) | — |
-| **Total** | | | | | **16,5 h** | |
+| **Total** | | | | | **16,5 h** | **16,5 h** |
 
 ## 7. Criterios de entrada y de salida
 
