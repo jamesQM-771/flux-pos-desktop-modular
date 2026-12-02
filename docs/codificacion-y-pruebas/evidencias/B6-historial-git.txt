@@ -1,14 +1,15 @@
 B6 - Control de versiones (2026-12-02)
 
 ## git shortlog -sne --all
-    31	James Quintero Mosquera <est_j_quintero@fesc.edu.co>
+    36	James Quintero Mosquera <est_j_quintero@fesc.edu.co>
      5	estkjmendez-cmyk <Karen.mendez0506@gmail.com>
-     3	DanielSieg456 <julianerazo566@gmail.com>
+     4	DanielSieg456 <julianerazo566@gmail.com>
 
-## Total de commits: 39
+## Total de commits: 45
 
 ## Ramas
 develop
+docs/organizar-materia
 feature/ci-fallo-provocado
 feature/ci-pipeline
 feature/docs-codificacion
@@ -20,11 +21,14 @@ feature/seguridad-defensiva
 feature/tdd-guardado-seguro
 feature/tdd-precios
 feature/tooling-calidad
+fix/numeracion-rf
 main
 origin/develop
+origin/docs/organizar-materia
 origin/feature/ci-fallo-provocado
 origin/feature/ci-pipeline
 origin/feature/docs-codificacion
+origin/feature/lista-chequeo
 origin/feature/pruebas-caja-blanca
 origin/feature/pruebas-integracion
 origin/feature/pruebas-sistema
@@ -35,7 +39,19 @@ origin/feature/tooling-calidad
 origin/main
 
 ## git log --oneline --graph --all
-* ef1711f docs(entrega): lista de chequeo diligenciada con estado y ruta de cada evidencia
+*   36c2416 merge: docs/organizar-materia en develop
+|\  
+| * 858a8a8 docs(entrega): agrupar el material de Codificacion y Pruebas en docs/codificacion-y-pruebas
+|/  
+*   ed69a67 merge: fix/numeracion-rf en develop
+|\  
+| * 38fcdee fix(trazabilidad): alinear la numeracion RF de las pruebas con la tabla 1 del informe tecnico
+|/  
+*   a19a81c merge: feature/lista-chequeo en develop
+|\  
+| * 1676c59 docs(evidencias): historial git (B6) y cobertura actualizada con analisis de lo no cubierto (C6)
+| * ef1711f docs(entrega): lista de chequeo diligenciada con estado y ruta de cada evidencia
+|/  
 *   015c69e merge: feature/ci-fallo-provocado en develop
 |\  
 | * c5d00fc docs(ci): diagrama de componentes, flujo del pipeline, ejecuciones y reflexion critica (D5-D7)

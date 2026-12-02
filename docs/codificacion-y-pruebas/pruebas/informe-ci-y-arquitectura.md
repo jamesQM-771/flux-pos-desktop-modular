@@ -67,7 +67,7 @@ El fallo provocado demuestra el criterio de D6: **el build falla si la cobertura
 
 1. **Regresión automática.** Las 70 pruebas corren en cada push en menos de un minuto. Antes, la única verificación era abrir la app y vender a mano.
 2. **Los defectos ya corregidos no vuelven.** DEF-04 a DEF-07 tienen una prueba que los reproduce. Si alguien reintroduce el secreto JWT en el código, fallan la prueba y gitleaks.
-3. **Mismo criterio para los tres integrantes.** El estilo y la cobertura mínima los revisa el pipeline, no la opinión de quien revisa.
+3. **Mismo criterio para los dos integrantes.** El estilo y la cobertura mínima los revisa el pipeline, no la opinión de quien revisa.
 4. **Evidencia trazable.** Cada ejecución queda enlazada a su commit y guarda el reporte de cobertura como artefacto.
 
 **Desafíos (reflexión crítica)**

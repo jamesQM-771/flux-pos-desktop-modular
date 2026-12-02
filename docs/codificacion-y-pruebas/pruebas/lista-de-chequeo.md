@@ -12,7 +12,7 @@ Estado: **C** = Cumple, **P** = Parcial, **N** = No cumple.
 | B3 | Responsabilidad única, inversión de dependencias y abierto/cerrado, con fragmentos comentados | `docs/codificacion-y-pruebas/pruebas/codificacion-solid-y-defensiva.md` § B3, `server/app.js`, `server/services/pricing.service.js`, `database/safe-file-sync.js` | C |
 | B4 | 19 entradas validadas con su regla y su respuesta, secreto JWT fuera del código y escaneo con gitleaks | `docs/codificacion-y-pruebas/pruebas/codificacion-solid-y-defensiva.md` § B4, `.github/workflows/ci.yml` (etapa 3), commits `7fcee78` → `918e30b` | C |
 | B5 | TDD en 2 funcionalidades: servicio de precios y guardado atómico de la BD | Precios: `0a52639` (rojo) → `5fa1934` (verde) → `a9eff04` (refactor). Guardado: `619ddc2` → `1e4036c` → `00f3eee`. `docs/codificacion-y-pruebas/evidencias/tdd/` | C |
-| B6 | 38 commits en `develop` con Conventional Commits, ramas `main`, `develop` y 11 `feature/*`, y commits de los 3 integrantes | `docs/codificacion-y-pruebas/evidencias/B6-historial-git.txt` | C |
+| B6 | 45 commits en el historial con Conventional Commits, ramas `main`, `develop` y 11 `feature/*`, y commits de los 2 integrantes (James y Karen) | `docs/codificacion-y-pruebas/evidencias/B6-historial-git.txt` | C |
 | B7 | 10 defectos clasificados (correctivo, adaptativo, perfectivo y preventivo) y 1 cambio evolutivo (guardado atómico) con su trazabilidad | `docs/codificacion-y-pruebas/pruebas/casos-aceptacion-y-trazabilidad.md` § B7 | C |
 
 ## Pruebas de software con xUnit
