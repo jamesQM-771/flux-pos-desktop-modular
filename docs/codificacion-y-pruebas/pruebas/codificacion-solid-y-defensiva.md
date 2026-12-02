@@ -2,7 +2,7 @@
 
 ## B2 — Funciones que superan la complejidad ciclomática de 10
 
-El reporte completo está en `docs/evidencias/B2-complejidad.txt`, generado con la regla `complexity` de ESLint (umbral 10, configurada en `eslint.config.js`). Hay 21 funciones sobre el umbral y ninguna está en el código que se escribió con TDD:
+El reporte completo está en `docs/codificacion-y-pruebas/evidencias/B2-complejidad.txt`, generado con la regla `complexity` de ESLint (umbral 10, configurada en `eslint.config.js`). Hay 21 funciones sobre el umbral y ninguna está en el código que se escribió con TDD:
 
 | Función | V(G) | Por qué supera el umbral | Decisión |
 |---|---|---|---|

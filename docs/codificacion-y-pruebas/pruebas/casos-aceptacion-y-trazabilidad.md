@@ -63,12 +63,12 @@ Resultados de la ejecución del 2026-12-02 con `npm test`.
 |---|---|---|---|---|---|---|---|
 | DEF-01 | Bloques `catch {}` vacíos al crear respaldos: los fallos eran silenciosos | Correctivo | Media | ESLint `no-empty` (línea base B1) | Ejecución de ESLint | `8360b00` | `npm run lint`: 0 errores |
 | DEF-02 | Variables e imports sin uso (`openingMov`, `authorize` en cxc) | Perfectivo | Baja | ESLint `no-unused-vars` | Ejecución de ESLint | `8360b00` | 0 errores |
-| DEF-03 | Un corte de luz el 23/11 dejó la BD de un cliente llena de bytes nulos (escritura no atómica) | Correctivo + **cambio evolutivo** | Crítica | Incidente en un cliente | `safe-file-sync.test.js` | `619ddc2` → `1e4036c` → `00f3eee` | `docs/evidencias/tdd/guardado-*.txt` |
-| DEF-04 | El kardex guardaba como `before_stock` el stock ya descontado, y al editar un producto el ajuste no se registraba | Correctivo | Alta | Prueba de integración | `flujo-venta`: «el kardex registra el stock anterior…» | `2f6f595` → `29bddfc` | `docs/evidencias/C7-DEF04-{rojo,verde}.txt` |
+| DEF-03 | Un corte de luz el 23/11 dejó la BD de un cliente llena de bytes nulos (escritura no atómica) | Correctivo + **cambio evolutivo** | Crítica | Incidente en un cliente | `safe-file-sync.test.js` | `619ddc2` → `1e4036c` → `00f3eee` | `docs/codificacion-y-pruebas/evidencias/tdd/guardado-*.txt` |
+| DEF-04 | El kardex guardaba como `before_stock` el stock ya descontado, y al editar un producto el ajuste no se registraba | Correctivo | Alta | Prueba de integración | `flujo-venta`: «el kardex registra el stock anterior…» | `2f6f595` → `29bddfc` | `docs/codificacion-y-pruebas/evidencias/C7-DEF04-{rojo,verde}.txt` |
 | DEF-05 | Secreto JWT fijo en el código: cualquiera podía forjar un token de admin | Preventivo | Alta | Revisión B4 | `seguridad`: «token firmado con el secreto…» | `7fcee78` → `918e30b` | `C7-DEF05-07-{rojo,verde}.txt` |
 | DEF-06 | El cambio de contraseña aceptaba claves vacías y daba 500 si la clave faltaba | Correctivo | Media | Revisión B4 y valores límite | `seguridad`: 3 casos límite | `7fcee78` → `918e30b` | Ídem |
 | DEF-07 | El alta y la edición de usuarios aceptaban cualquier rol (`superadmin`) | Preventivo | Media | Revisión B4 | `seguridad`: «rechaza un rol…» | `7fcee78` → `918e30b` | Ídem |
-| DEF-08 | Funciones de monedas y precio copiadas dentro de `sales.js` | Perfectivo | Baja | Revisión de código (complejidad 75) | `pricing.service.test.js` | `0a52639` → `5fa1934` → `a9eff04` | `docs/evidencias/tdd/precios-*.txt` |
+| DEF-08 | Funciones de monedas y precio copiadas dentro de `sales.js` | Perfectivo | Baja | Revisión de código (complejidad 75) | `pricing.service.test.js` | `0a52639` → `5fa1934` → `a9eff04` | `docs/codificacion-y-pruebas/evidencias/tdd/precios-*.txt` |
 | DEF-09 | La app Express no se podía probar sin abrir puerto ni BD real | Adaptativo (a CI) | Media | Diseño de las pruebas de integración | Toda la carpeta `tests/integration` | `4a6e1f1` | Suite completa en verde |
 | DEF-10 | Anular una factura no devuelve el stock al inventario | Correctivo | Media | Revisión durante CA-03c | — | **Abierto**: siguiente iteración | — |
 
