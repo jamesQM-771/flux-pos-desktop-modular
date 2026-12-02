@@ -155,15 +155,16 @@ router.put('/:id', authenticate, authorize('admin','warehouse'), (req, res) => {
     if (updates.sale_price !== undefined) updates.min_sale_price = updates.sale_price * 0.9;
     updates.id = id;
     updates.updated_at = new Date().toISOString();
+    const beforeStock = p.stock; // assign() muta p (DEF-04)
     db.get('products').find({ id }).assign(updates).write();
-    if (updates.stock !== undefined && updates.stock !== p.stock) {
+    if (updates.stock !== undefined && updates.stock !== beforeStock) {
       const mid = nextId(db, 'movements');
       db.get('stock_movements').push({
         id: mid,
         product_id: id,
         type: 'adjustment',
-        quantity: updates.stock - p.stock,
-        before_stock: p.stock,
+        quantity: updates.stock - beforeStock,
+        before_stock: beforeStock,
         after_stock: updates.stock,
         notes: 'Ajuste manual desde edición de producto',
         user_id: req.user.id,
@@ -185,11 +186,12 @@ router.patch('/:id/stock', authenticate, authorize('admin','warehouse'), (req, r
   if (!p) return res.status(404).json({ success: false, error: 'No encontrado' });
   const qty = Number(quantity);
   if (!Number.isFinite(qty)) return res.status(400).json({ success: false, error: 'Cantidad inválida' });
-  const newStock = p.stock + qty;
+  const beforeStock = p.stock; // assign() muta p (DEF-04)
+  const newStock = beforeStock + qty;
   if (newStock < 0) return res.status(400).json({ success: false, error: 'El stock no puede quedar en negativo' });
   db.get('products').find({ id }).assign({ stock: newStock, updated_at: new Date().toISOString() }).write();
   const mid = nextId(db, 'movements');
-  db.get('stock_movements').push({ id:mid, product_id:id, type:'adjustment', quantity:qty, before_stock:p.stock, after_stock:newStock, notes, user_id:req.user.id, created_at:new Date().toISOString() }).write();
+  db.get('stock_movements').push({ id:mid, product_id:id, type:'adjustment', quantity:qty, before_stock:beforeStock, after_stock:newStock, notes, user_id:req.user.id, created_at:new Date().toISOString() }).write();
   try { ejecutarBackup(db, 'sale'); } catch (e) { console.warn('[Backup] No se pudo crear el respaldo:', e.message); }
   res.json({ success: true, stock: newStock });
 });
