@@ -128,7 +128,7 @@ router.post('/', authenticate, authorize('admin','warehouse'), (req, res) => {
       updated_at:new Date().toISOString()
     };
     db.get('products').push(product).write();
-    try { ejecutarBackup(db, 'sale'); } catch (e) {}
+    try { ejecutarBackup(db, 'sale'); } catch (e) { console.warn('[Backup] No se pudo crear el respaldo:', e.message); }
     return res.status(201).json({ success: true, product });
   } catch (e) {
     return res.status(400).json({ success: false, error: e.message });
@@ -170,7 +170,7 @@ router.put('/:id', authenticate, authorize('admin','warehouse'), (req, res) => {
         created_at: new Date().toISOString(),
       }).write();
     }
-    try { ejecutarBackup(db, 'sale'); } catch (e) {}
+    try { ejecutarBackup(db, 'sale'); } catch (e) { console.warn('[Backup] No se pudo crear el respaldo:', e.message); }
     return res.json({ success: true, product: db.get('products').find({ id }).value() });
   } catch (e) {
     return res.status(400).json({ success: false, error: e.message });
@@ -190,7 +190,7 @@ router.patch('/:id/stock', authenticate, authorize('admin','warehouse'), (req, r
   db.get('products').find({ id }).assign({ stock: newStock, updated_at: new Date().toISOString() }).write();
   const mid = nextId(db, 'movements');
   db.get('stock_movements').push({ id:mid, product_id:id, type:'adjustment', quantity:qty, before_stock:p.stock, after_stock:newStock, notes, user_id:req.user.id, created_at:new Date().toISOString() }).write();
-  try { ejecutarBackup(db, 'sale'); } catch (e) {}
+  try { ejecutarBackup(db, 'sale'); } catch (e) { console.warn('[Backup] No se pudo crear el respaldo:', e.message); }
   res.json({ success: true, stock: newStock });
 });
 

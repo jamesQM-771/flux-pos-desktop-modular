@@ -28,7 +28,6 @@ function buildTurnReport(db, turn) {
   };
 
   const openingBalance = Number(turn.opening_balance || 0);
-  const openingMov = movements.find(m => m.type === 'opening');
 
   const manualIncomes = activeMovements
     .filter(m => m.type === 'income' && !isSaleMovement(m) && m.subtype !== 'abono')
@@ -194,7 +193,7 @@ router.post('/close/:turnId', authenticate, (req, res) => {
     notes: notes || turn.notes,
   }).write();
 
-  try { ejecutarBackup(db, 'sale'); } catch (e) {}
+  try { ejecutarBackup(db, 'sale'); } catch (e) { console.warn('[Backup] No se pudo crear el respaldo:', e.message); }
 
   res.json({
     success: true,

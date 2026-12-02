@@ -297,7 +297,7 @@ router.post('/', authenticate, (req, res) => {
     }
 
     db.set('config.' + seqKey, String(seq + 1)).write();
-    try { ejecutarBackup(db, 'sale'); } catch (e) {}
+    try { ejecutarBackup(db, 'sale'); } catch (e) { console.warn('[Backup] No se pudo crear el respaldo:', e.message); }
     res.status(201).json({
       success: true,
       invoice: { ...invoice, customer_name: customer?.full_name },
