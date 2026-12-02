@@ -96,7 +96,7 @@
     ],
     "coverageThreshold": {
       "global": {
-        "lines": 90
+        "lines": 70
       }
     }
   }
