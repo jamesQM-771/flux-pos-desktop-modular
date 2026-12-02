@@ -6,7 +6,7 @@ Formato basado en IEEE 829 / ISO/IEC/IEEE 29119-3. Cubre los ítems D1, D2, D3 y
 |---|---|
 | Identificador | PP-FLUXPOS-01 |
 | Versión del producto | 1.0.1 (rama `develop`) |
-| Responsables | James Quintero Mosquera, Jostin Leonardo Medina Pacheco, Karen Julieth Mendez Diaz |
+| Responsables | James Quintero Mosquera, Karen Julieth Mendez Diaz |
 | Normas de calidad | ISO/IEC 25010: adecuación funcional, fiabilidad, seguridad y mantenibilidad |
 
 ## 1. Alcance
@@ -57,7 +57,7 @@ Jest es el framework xUnit del ecosistema Node.js. Cumple el mismo papel que JUn
 
 | Recurso | Detalle |
 |---|---|
-| Personas | 3 integrantes: diseño de casos, implementación y revisión |
+| Personas | 2 integrantes: diseño de casos, implementación y revisión |
 | Hardware | Equipos personales con Windows 10/11 y el runner `ubuntu-latest` de GitHub Actions |
 | Software | Node.js 20, Jest 29, supertest 7, ESLint 9 y gitleaks |
 | Datos | BD en memoria con datos mínimos (`tests/helpers/test-app.js`). Nunca se usa la BD de un cliente |
