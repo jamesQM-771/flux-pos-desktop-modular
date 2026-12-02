@@ -1,6 +1,9 @@
 // Pruebas unitarias del servicio de precios (C1, C2 caja negra, C3 caja blanca).
 const {
   normalizeFx,
+  toUsd,
+  fromUsd,
+  amountToBase,
   convertAmount,
   roundMoney,
   computeUnitPrice,
@@ -115,5 +118,50 @@ describe('calcularTotales', () => {
 
   test('una venta sin líneas da totales en cero', () => {
     expect(calcularTotales([], { ivaEnabled: true, ivaRate: 19 }).total).toBe(0);
+  });
+});
+
+// Caja blanca (C3): toUsd tiene V(G) = 4 (3 decisiones + 1). Un caso por camino independiente.
+describe('toUsd y fromUsd (camino básico, V(G) = 4)', () => {
+  test.each([
+    ['camino 1: USD sale sin convertir', 5, 'USD', 5],
+    ['camino 2: COP se divide por la tasa', 8000, 'COP', 2],
+    ['camino 3: VES se divide por la tasa', 80, 'VES', 2],
+  ])('toUsd %s', (_camino, monto, moneda, esperado) => {
+    expect(toUsd(monto, moneda, FX)).toBe(esperado);
+  });
+
+  test('toUsd camino 4: moneda desconocida lanza error', () => {
+    expect(() => toUsd(1, 'EUR', FX)).toThrow('Moneda no soportada');
+  });
+
+  test.each([
+    ['USD', 5],
+    ['COP', 20000],
+    ['VES', 200],
+  ])('fromUsd convierte 5 USD a %s', (moneda, esperado) => {
+    expect(fromUsd(5, moneda, FX)).toBe(esperado);
+  });
+
+  test('fromUsd con moneda desconocida lanza error', () => {
+    expect(() => fromUsd(1, 'EUR', FX)).toThrow('Moneda no soportada');
+  });
+});
+
+// Caja negra (C2): clases de equivalencia de amountToBase (misma moneda / soportada / no soportada).
+describe('amountToBase (partición de equivalencia de monedas)', () => {
+  test('misma moneda que la base: devuelve el monto tal cual', () => {
+    expect(amountToBase(100, 'COP', 'COP', FX)).toBe(100);
+  });
+
+  test('moneda soportada distinta: convierte a la base', () => {
+    expect(amountToBase(2, 'USD', 'COP', FX)).toBe(8000);
+  });
+
+  test.each([
+    ['moneda del pago no soportada', 'EUR', 'COP'],
+    ['moneda base no soportada', 'USD', 'MXN'],
+  ])('%s: lanza error', (_clase, moneda, base) => {
+    expect(() => amountToBase(1, moneda, base, FX)).toThrow('moneda del negocio');
   });
 });
