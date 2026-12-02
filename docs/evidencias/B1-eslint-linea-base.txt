@@ -1,0 +1,67 @@
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\routes\backups.js
+  20:1   warning  Function 'normalizeRestoredState' has a complexity of 34. Maximum allowed is 10  complexity
+  83:44  warning  Arrow function has a complexity of 21. Maximum allowed is 10                     complexity
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\routes\cashier.js
+   12:39  warning  Arrow function has a complexity of 31. Maximum allowed is 10  complexity
+   31:9   error    'openingMov' is assigned a value but never used               no-unused-vars
+   69:7   warning  'returnData' is never reassigned. Use 'const' instead         prefer-const
+   86:7   warning  'abonoData' is never reassigned. Use 'const' instead          prefer-const
+  130:47  warning  Arrow function has a complexity of 11. Maximum allowed is 10  complexity
+  197:49  error    Empty block statement                                         no-empty
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\routes\config.js
+  33:62  warning  Arrow function has a complexity of 16. Maximum allowed is 10  complexity
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\routes\customers.js
+  66:43  warning  Arrow function has a complexity of 16. Maximum allowed is 10  complexity
+  88:45  warning  Arrow function has a complexity of 16. Maximum allowed is 10  complexity
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\routes\cxc.js
+   2:23  error    'authorize' is assigned a value but never used                no-unused-vars
+  17:27  warning  Arrow function has a complexity of 13. Maximum allowed is 10  complexity
+  53:50  warning  Arrow function has a complexity of 23. Maximum allowed is 10  complexity
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\routes\products.js
+   94:75  warning  Arrow function has a complexity of 16. Maximum allowed is 10  complexity
+  131:51  error    Empty block statement                                         no-empty
+  138:77  warning  Arrow function has a complexity of 16. Maximum allowed is 10  complexity
+  173:51  error    Empty block statement                                         no-empty
+  193:49  error    Empty block statement                                         no-empty
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\routes\purchases.js
+   33:84   warning  Arrow function has a complexity of 14. Maximum allowed is 10  complexity
+   35:9    warning  'name' is never reassigned. Use 'const' instead               prefer-const
+   35:15   warning  'country' is never reassigned. Use 'const' instead            prefer-const
+   35:35   warning  'currency' is never reassigned. Use 'const' instead           prefer-const
+   35:51   warning  'warranty_months' is never reassigned. Use 'const' instead    prefer-const
+   35:70   warning  'contact' is never reassigned. Use 'const' instead            prefer-const
+   35:82   warning  'email' is never reassigned. Use 'const' instead              prefer-const
+   35:102  warning  'address' is never reassigned. Use 'const' instead            prefer-const
+   35:114  warning  'payment_terms' is never reassigned. Use 'const' instead      prefer-const
+   35:132  warning  'notes' is never reassigned. Use 'const' instead              prefer-const
+   89:75   warning  Arrow function has a complexity of 21. Maximum allowed is 10  complexity
+  129:41   error    Empty block statement                                         no-empty
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\routes\returns.js
+   10:7   warning  'returns' is never reassigned. Use 'const' instead            prefer-const
+   16:30  warning  Arrow function has a complexity of 12. Maximum allowed is 10  complexity
+   21:11  error    'invCustomer' is assigned a value but never used              no-unused-vars
+   65:11  error    Unexpected lexical declaration in case block                  no-case-declarations
+   95:43  warning  Arrow function has a complexity of 16. Maximum allowed is 10  complexity
+  132:87  warning  Arrow function has a complexity of 27. Maximum allowed is 10  complexity
+  198:39  error    Empty block statement                                         no-empty
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\routes\sales.js
+   55:43  warning  Arrow function has a complexity of 76. Maximum allowed is 10  complexity
+  149:11  warning  Blocks are nested too deeply (5). Maximum allowed is 4        max-depth
+  150:11  warning  Blocks are nested too deeply (5). Maximum allowed is 4        max-depth
+  300:51  error    Empty block statement                                         no-empty
+
+C:\Users\james\Downloads\RESPALDOS FLUX POS\FLUX POS DESKTOP MODULAR\server\services\backup-service.js
+  66:1  warning  Function 'ejecutarBackup' has a complexity of 15. Maximum allowed is 10  complexity
+
+✖ 43 problems (11 errors, 32 warnings)
+  0 errors and 3 warnings potentially fixable with the `--fix` option.
+

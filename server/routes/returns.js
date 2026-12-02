@@ -18,7 +18,6 @@ router.get('/', authenticate, (req, res) => {
     const prod = products.find(p => p.id === r.product_id) || {};
     const inv = invoices.find(i => i.id === r.invoice_id) || {};
     const usr = users.find(u => u.id === r.user_id) || {};
-    const invCustomer = customers.find(c => c.id === inv.customer_id) || {};
     return {
       ...r,
       customer_name: cust.full_name || '',
@@ -61,10 +60,11 @@ router.get('/', authenticate, (req, res) => {
           return retDate.getTime() === searchDate.getTime();
         case 'after':
           return retDate >= searchDate;
-        case 'before':
+        case 'before': {
           const endDate = new Date(searchDate);
           endDate.setHours(23, 59, 59, 999);
           return retDate <= endDate;
+        }
         case 'between':
           if (date_end) {
             const endDate2 = new Date(date_end);
@@ -195,7 +195,7 @@ router.patch('/:id/process', authenticate, authorize('admin','warehouse'), (req,
     }
   }
 
-  try { createBackup(db); } catch (e) {}
+  try { createBackup(db); } catch (e) { console.warn('[Backup] No se pudo crear el respaldo:', e.message); }
   res.json({ success:true });
 });
 
