@@ -1,0 +1,35 @@
+PASS tests/unit/pricing.service.test.js
+  normalizeFx (partición de equivalencia de la tasa)
+    √ acepta tasas positivas y las devuelve como número (7 ms)
+    √ rechaza una tasa COP cero (54 ms)
+    √ rechaza una tasa COP negativa (2 ms)
+    √ rechaza una tasa COP no numérica (1 ms)
+    √ rechaza una tasa COP ausente (1 ms)
+    √ rechaza una tasa VES inválida aunque la COP sea válida (1 ms)
+  convertAmount
+    √ devuelve el mismo monto cuando las monedas son iguales (1 ms)
+    √ convierte COP a USD dividiendo por la tasa (1 ms)
+    √ convierte USD a VES multiplicando por la tasa (1 ms)
+    √ convierte COP a VES pasando por USD
+    √ lanza error con una moneda no soportada (1 ms)
+  roundMoney
+    √ redondea COP a pesos enteros
+    √ redondea USD a dos decimales
+  computeUnitPrice (valores límite del margen)
+    √ aplica el margen unitario a un cliente unitario
+    √ aplica el margen mayorista a un cliente mayorista (1 ms)
+    √ con margen -1 el precio es 1000 (1 ms)
+    √ con margen 0 el precio es 1000
+    √ con margen 1 el precio es 1010
+    √ usa margen 0 si el margen no es numérico (1 ms)
+    √ devuelve 0 si el producto no tiene precio (1 ms)
+  calcularTotales
+    √ suma subtotales y aplica IVA cuando está habilitado (1 ms)
+    √ no cobra IVA cuando está deshabilitado (1 ms)
+    √ una venta sin líneas da totales en cero (1 ms)
+
+Test Suites: 1 passed, 1 total
+Tests:       23 passed, 23 total
+Snapshots:   0 total
+Time:        1.823 s, estimated 3 s
+Ran all test suites.

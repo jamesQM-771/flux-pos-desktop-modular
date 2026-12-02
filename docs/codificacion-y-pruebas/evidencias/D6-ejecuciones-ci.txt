@@ -1,0 +1,20 @@
+Ejecuciones del pipeline CI (D6) - gh run list, 2026-12-02
+
+46968911205  feature/ci-fallo-provocado  5480530  success  fix(ci): restaurar el umbral de cobertura a 70 % tras el fallo provoc…
+46968642506  feature/ci-fallo-provocado  17763f7  failure  test(ci): fallo provocado, umbral de cobertura subido a 90 % para com…
+46968642462  feature/docs-codificacion  1b80bf3  success  docs(codificacion): funciones sobre el umbral de complejidad, princip…
+46968641993  develop  b7415f5  success  merge: feature/docs-codificacion en develop
+46968329914  develop  669b3cb  success  merge: feature/pruebas-caja-blanca en develop
+
+Pasos del run fallido 46968642506:
+  Set up job: success
+  Obtener el código: success
+  Configurar Node.js 20: success
+  1. Instalación de dependencias: success
+  2. Análisis estático (ESLint): success
+  3. Escaneo de secretos (gitleaks): success
+  4. Pruebas unitarias, de integración y de sistema con cobertura: failure
+  5. Publicar el reporte de cobertura: success
+  Post Configurar Node.js 20: skipped
+  Post Obtener el código: success
+  Complete job: success

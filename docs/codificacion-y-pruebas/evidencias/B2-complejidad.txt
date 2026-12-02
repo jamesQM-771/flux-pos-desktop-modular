@@ -1,0 +1,26 @@
+Reporte de complejidad ciclomatica (ESLint regla complexity, umbral 10) - 2026-12-02
+Comando: npx eslint . -f json (reglas complexity y max-depth)
+
+server/routes/backups.js:20  Function 'normalizeRestoredState' has a complexity of 34. Maximum allowed is 10.
+server/routes/backups.js:83  Arrow function has a complexity of 21. Maximum allowed is 10.
+server/routes/cashier.js:12  Arrow function has a complexity of 31. Maximum allowed is 10.
+server/routes/cashier.js:129  Arrow function has a complexity of 11. Maximum allowed is 10.
+server/routes/config.js:33  Arrow function has a complexity of 16. Maximum allowed is 10.
+server/routes/customers.js:66  Arrow function has a complexity of 16. Maximum allowed is 10.
+server/routes/customers.js:88  Arrow function has a complexity of 16. Maximum allowed is 10.
+server/routes/cxc.js:17  Arrow function has a complexity of 13. Maximum allowed is 10.
+server/routes/cxc.js:53  Arrow function has a complexity of 23. Maximum allowed is 10.
+server/routes/products.js:94  Arrow function has a complexity of 16. Maximum allowed is 10.
+server/routes/products.js:138  Arrow function has a complexity of 16. Maximum allowed is 10.
+server/routes/purchases.js:33  Arrow function has a complexity of 14. Maximum allowed is 10.
+server/routes/purchases.js:89  Arrow function has a complexity of 21. Maximum allowed is 10.
+server/routes/returns.js:16  Arrow function has a complexity of 11. Maximum allowed is 10.
+server/routes/returns.js:95  Arrow function has a complexity of 16. Maximum allowed is 10.
+server/routes/returns.js:132  Arrow function has a complexity of 24. Maximum allowed is 10.
+server/routes/sales.js:16  Arrow function has a complexity of 75. Maximum allowed is 10.
+server/routes/sales.js:106  Blocks are nested too deeply (5). Maximum allowed is 4.
+server/routes/sales.js:107  Blocks are nested too deeply (5). Maximum allowed is 4.
+server/routes/users.js:41  Arrow function has a complexity of 11. Maximum allowed is 10.
+server/services/backup-service.js:66  Function 'ejecutarBackup' has a complexity of 15. Maximum allowed is 10.
+
+Total sobre el umbral: 21 | Errores de lint: 0

@@ -1,0 +1,8 @@
+    × un token firmado con el secreto que estaba en el código es rechazado (530 ms)
+    × rechaza una contraseña nueva vacía con 400 (754 ms)
+    × rechaza una contraseña nueva ausente con 400 (686 ms)
+    × rechaza una contraseña nueva de 5 caracteres (límite inferior - 1) con 400 (675 ms)
+    √ acepta una contraseña de 6 caracteres (límite) y permite entrar con ella (645 ms)
+    × rechaza un rol que no existe en el sistema (395 ms)
+    √ crea un vendedor válido (429 ms)
+Tests:       5 failed, 2 passed, 7 total

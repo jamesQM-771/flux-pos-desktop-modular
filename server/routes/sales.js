@@ -3,54 +3,15 @@ const { authenticate } = require('../middleware/auth');
 const { nextId } = require('../../database/migrate');
 const { ejecutarBackup } = require('../services/backup-service');
 
-const FX_CODES = ['USD', 'COP', 'VES'];
-
-function normalizeFx(bodyFx) {
-  const copPerUsd = Number(bodyFx?.copPerUsd);
-  const vesPerUsd = Number(bodyFx?.vesPerUsd);
-  if (!copPerUsd || copPerUsd <= 0) throw new Error('Indica una tasa válida: 1 USD = ? COP');
-  if (!vesPerUsd || vesPerUsd <= 0) throw new Error('Indica una tasa válida: 1 USD = ? VES');
-  return { copPerUsd, vesPerUsd };
-}
-
-function toUsd(amount, currency, fx) {
-  if (currency === 'USD') return amount;
-  if (currency === 'COP') return amount / fx.copPerUsd;
-  if (currency === 'VES') return amount / fx.vesPerUsd;
-  throw new Error('Moneda no soportada en conversión: ' + currency);
-}
-
-function fromUsd(amountUsd, currency, fx) {
-  if (currency === 'USD') return amountUsd;
-  if (currency === 'COP') return amountUsd * fx.copPerUsd;
-  if (currency === 'VES') return amountUsd * fx.vesPerUsd;
-  throw new Error('Moneda no soportada en conversión: ' + currency);
-}
-
-function convertAmount(amount, fromC, toC, fx) {
-  if (fromC === toC) return amount;
-  return fromUsd(toUsd(amount, fromC, fx), toC, fx);
-}
-
-function amountToBase(amount, currency, baseCurrency, fx) {
-  if (currency === baseCurrency) return amount;
-  if (!FX_CODES.includes(baseCurrency) || !FX_CODES.includes(currency)) {
-    throw new Error('Para pagos multimon la moneda del negocio debe ser USD, COP o VES (Configuración)');
-  }
-  return convertAmount(amount, currency, baseCurrency, fx);
-}
-
-function roundMoney(n, currency) {
-  if (currency === 'COP') return Math.round(n);
-  return Math.round(n * 100) / 100;
-}
-
-function computeUnitPrice(product, customerType, config) {
-  const rawMargin = customerType === 'mayorista' ? config.margin_mayorista : config.margin_unitario;
-  const margin = Number(rawMargin);
-  const safeMargin = Number.isFinite(margin) && margin >= 0 ? margin : 0;
-  return Number(product.sale_price || 0) * (1 + safeMargin / 100);
-}
+const {
+  FX_CODES,
+  normalizeFx,
+  convertAmount,
+  amountToBase,
+  roundMoney,
+  computeUnitPrice,
+  calcularTotales,
+} = require('../services/pricing.service');
 
 router.post('/', authenticate, (req, res) => {
   const db = req.app.locals.db;
@@ -86,7 +47,6 @@ router.post('/', authenticate, (req, res) => {
   const invoiceNum = (config.pos_prefix || 'POS') + '-' + String(seq).padStart(6, '0');
 
   try {
-    let subtotal = 0;
     const lines = [];
     for (const item of items) {
       const product = db.get('products').find({ id: Number(item.product_id), active: 1 }).value();
@@ -98,14 +58,11 @@ router.post('/', authenticate, (req, res) => {
       const unitPrice = computeUnitPrice(product, customer.client_type || 'unitario', config);
       if (!Number.isFinite(unitPrice) || unitPrice <= 0) throw new Error('Precio inválido para ' + product.brand + ' ' + product.model);
       const lineSubtotal = unitPrice * qty;
-      subtotal += lineSubtotal;
       lines.push({ product, quantity: qty, unitPrice, subtotal: lineSubtotal });
     }
 
-    const taxBase = subtotal;
     const ivaEnabled = config.iva_enabled === true || config.iva_enabled === 'true';
-    const ivaAmount = ivaEnabled ? taxBase * (ivaRate / 100) : 0;
-    const total = taxBase + ivaAmount;
+    const { subtotal, ivaAmount, total } = calcularTotales(lines, { ivaEnabled, ivaRate });
 
     let fx = { copPerUsd: 0, vesPerUsd: 0 };
     let document_currency = baseCurrency;
@@ -197,7 +154,7 @@ router.post('/', authenticate, (req, res) => {
       turn_id: openTurn.id,
       subtotal,
       discount: 0,
-      tax_base: taxBase,
+      tax_base: subtotal,
       iva_rate: ivaRate,
       iva_amount: ivaAmount,
       total,
@@ -234,7 +191,9 @@ router.post('/', authenticate, (req, res) => {
           total: line.subtotal + lineIva,
         })
         .write();
-      const newStock = line.product.stock - line.quantity;
+      // lowdb devuelve el mismo objeto que assign() modifica: guardar el stock antes (DEF-04).
+      const beforeStock = line.product.stock;
+      const newStock = beforeStock - line.quantity;
       db.get('products')
         .find({ id: line.product.id })
         .assign({ stock: newStock, updated_at: new Date().toISOString() })
@@ -246,7 +205,7 @@ router.post('/', authenticate, (req, res) => {
           product_id: line.product.id,
           type: 'sale',
           quantity: -line.quantity,
-          before_stock: line.product.stock,
+          before_stock: beforeStock,
           after_stock: newStock,
           reference_id: invoiceId,
           reference_type: 'invoice',
@@ -297,7 +256,7 @@ router.post('/', authenticate, (req, res) => {
     }
 
     db.set('config.' + seqKey, String(seq + 1)).write();
-    try { ejecutarBackup(db, 'sale'); } catch (e) {}
+    try { ejecutarBackup(db, 'sale'); } catch (e) { console.warn('[Backup] No se pudo crear el respaldo:', e.message); }
     res.status(201).json({
       success: true,
       invoice: { ...invoice, customer_name: customer?.full_name },

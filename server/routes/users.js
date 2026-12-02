@@ -1,7 +1,7 @@
 const router = require('express').Router();
 const bcrypt = require('bcryptjs');
 const { nextId } = require('../../database/migrate');
-const { authenticate, authorize } = require('../middleware/auth');
+const { authenticate, authorize, ROLES, MIN_PASSWORD_LENGTH } = require('../middleware/auth');
 
 router.get('/', authenticate, authorize('admin'), (req, res) => {
   const db = req.app.locals.db;
@@ -25,6 +25,8 @@ router.post('/', authenticate, authorize('admin'), (req, res) => {
   const db = req.app.locals.db;
   const { username, full_name, password, role, email } = req.body;
   if (!username||!full_name||!password||!role) return res.status(400).json({ success:false, error:'Campos requeridos' });
+  if (!ROLES.includes(role)) return res.status(400).json({ success:false, error:'Rol invalido. Use: ' + ROLES.join(', ') });
+  if (String(password).length < MIN_PASSWORD_LENGTH) return res.status(400).json({ success:false, error:'La contrasena debe tener al menos ' + MIN_PASSWORD_LENGTH + ' caracteres' });
   if (db.get('users').find({ username }).value()) return res.status(409).json({ success:false, error:'Usuario ya existe' });
   const id = nextId(db,'users');
   db.get('users').push({ 
@@ -52,7 +54,10 @@ router.put('/:id', authenticate, authorize('admin'), (req, res) => {
     updates.username = username;
   }
   if (full_name !== undefined) updates.full_name = full_name;
-  if (role !== undefined) updates.role = role;
+  if (role !== undefined) {
+    if (!ROLES.includes(role)) return res.status(400).json({ success:false, error:'Rol invalido. Use: ' + ROLES.join(', ') });
+    updates.role = role;
+  }
   if (email !== undefined) updates.email = email;
   if (active !== undefined) updates.active = active;
   if (password) updates.password_hash = bcrypt.hashSync(password, 10);

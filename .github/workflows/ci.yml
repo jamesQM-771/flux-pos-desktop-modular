@@ -1,0 +1,48 @@
+# Pipeline de integración continua (D5): se ejecuta en cada push y pull request.
+# Etapas: instalación → análisis estático → escaneo de secretos → pruebas → cobertura.
+name: CI
+
+on:
+  push:
+    branches: [main, develop, 'feature/**']
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  calidad:
+    runs-on: ubuntu-latest
+    env:
+      ELECTRON_SKIP_BINARY_DOWNLOAD: '1' # las pruebas no abren la ventana de Electron
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # historial completo para el escaneo de secretos
+
+      - name: Configurar Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: 1. Instalación de dependencias
+        run: npm ci
+
+      - name: 2. Análisis estático (ESLint)
+        run: npm run lint
+
+      - name: 3. Escaneo de secretos (gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 4. Pruebas unitarias, de integración y de sistema con cobertura
+        # jest falla si la cobertura de líneas baja del 70 % (coverageThreshold en package.json)
+        run: npm run test:coverage -- --ci
+
+      - name: 5. Publicar el reporte de cobertura
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cobertura
+          path: coverage/

@@ -126,7 +126,7 @@ router.post('/', authenticate, authorize('admin','warehouse'), (req, res) => {
       shipping_method, tracking_number, estimated_arrival, notes,
       created_at:new Date().toISOString(),
     }).write();
-    try { createBackup(db); } catch (e) {}
+    try { createBackup(db); } catch (e) { console.warn('[Backup] No se pudo crear el respaldo:', e.message); }
     return res.status(201).json({ success:true, po_id:id });
   } catch (e) {
     return res.status(400).json({ success:false, error:e.message });

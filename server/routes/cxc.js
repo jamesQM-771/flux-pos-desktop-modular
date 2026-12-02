@@ -1,5 +1,5 @@
 const router = require('express').Router();
-const { authenticate, authorize } = require('../middleware/auth');
+const { authenticate } = require('../middleware/auth');
 const { nextId } = require('../../database/migrate');
 
 router.get('/', authenticate, (req, res) => {

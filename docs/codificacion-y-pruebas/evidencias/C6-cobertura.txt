@@ -1,0 +1,155 @@
+C6 - Cobertura (Istanbul via Jest) - 2026-12-02 - comando: npx jest --coverage --verbose
+Umbral: lineas >= 70 % (coverageThreshold en package.json). Meta: 80 %.
+
+PASS tests/integration/seguridad.integration.test.js (11.12 s)
+  DEF-05: secreto JWT fijo en el código
+    √ un token firmado con el secreto que estaba en el código es rechazado (713 ms)
+  DEF-06: cambio de contraseña sin validar
+    √ rechaza una contraseña nueva vacía con 400 (425 ms)
+    √ rechaza una contraseña nueva ausente con 400 (374 ms)
+    √ rechaza una contraseña nueva de 5 caracteres (límite inferior - 1) con 400 (368 ms)
+    √ acepta una contraseña de 6 caracteres (límite) y permite entrar con ella (931 ms)
+  DEF-07: alta de usuarios sin validar rol
+    √ rechaza un rol que no existe en el sistema (374 ms)
+    √ crea un vendedor válido (534 ms)
+
+PASS tests/integration/flujo-venta.integration.test.js (12.11 s)
+  autenticación + rutas protegidas
+    √ login con credenciales válidas devuelve un token JWT (1321 ms)
+    √ login con contraseña incorrecta responde 401 (376 ms)
+    √ una ruta protegida sin token responde 401 (193 ms)
+    √ un vendedor no puede crear productos (403 por rol) (211 ms)
+    √ el admin crea un producto y aparece en el listado (424 ms)
+  ajustes de inventario (kardex)
+    √ editar el stock de un producto deja el ajuste en el kardex (defecto DEF-04) (380 ms)
+  flujo de venta: caja → venta → inventario → respaldo
+    √ una venta de contado descuenta stock, crea la factura y pide un respaldo (mock) (398 ms)
+    √ el kardex registra el stock anterior real de la venta (defecto DEF-04) (384 ms)
+    √ no se puede vender sin abrir caja (409) (366 ms)
+    √ vender más que el stock disponible responde 400 y no toca el inventario (402 ms)
+    √ si el respaldo falla (stub) la venta igual se guarda y el fallo queda en el log (spy) (397 ms)
+
+PASS tests/unit/pricing.service.test.js
+  normalizeFx (partición de equivalencia de la tasa)
+    √ acepta tasas positivas y las devuelve como número (4 ms)
+    √ rechaza una tasa COP cero (70 ms)
+    √ rechaza una tasa COP negativa (3 ms)
+    √ rechaza una tasa COP no numérica (2 ms)
+    √ rechaza una tasa COP ausente (3 ms)
+    √ rechaza una tasa VES inválida aunque la COP sea válida (16 ms)
+  convertAmount
+    √ devuelve el mismo monto cuando las monedas son iguales (1 ms)
+    √ convierte COP a USD dividiendo por la tasa (6 ms)
+    √ convierte USD a VES multiplicando por la tasa (2 ms)
+    √ convierte COP a VES pasando por USD
+    √ lanza error con una moneda no soportada (5 ms)
+  roundMoney
+    √ redondea COP a pesos enteros (1 ms)
+    √ redondea USD a dos decimales (1 ms)
+  computeUnitPrice (valores límite del margen)
+    √ aplica el margen unitario a un cliente unitario (1 ms)
+    √ aplica el margen mayorista a un cliente mayorista (1 ms)
+    √ con margen -1 el precio es 1000 (1 ms)
+    √ con margen 0 el precio es 1000
+    √ con margen 1 el precio es 1010 (1 ms)
+    √ usa margen 0 si el margen no es numérico (1 ms)
+    √ devuelve 0 si el producto no tiene precio (1 ms)
+  calcularTotales
+    √ suma subtotales y aplica IVA cuando está habilitado (1 ms)
+    √ no cobra IVA cuando está deshabilitado (1 ms)
+    √ una venta sin líneas da totales en cero (1 ms)
+  toUsd y fromUsd (camino básico, V(G) = 4)
+    √ toUsd camino 1: USD sale sin convertir (1 ms)
+    √ toUsd camino 2: COP se divide por la tasa (1 ms)
+    √ toUsd camino 3: VES se divide por la tasa
+    √ toUsd camino 4: moneda desconocida lanza error (2 ms)
+    √ fromUsd convierte 5 USD a USD (1 ms)
+    √ fromUsd convierte 5 USD a COP
+    √ fromUsd convierte 5 USD a VES
+    √ fromUsd con moneda desconocida lanza error (2 ms)
+  amountToBase (partición de equivalencia de monedas)
+    √ misma moneda que la base: devuelve el monto tal cual (1 ms)
+    √ moneda soportada distinta: convierte a la base (1 ms)
+    √ moneda del pago no soportada: lanza error (2 ms)
+    √ moneda base no soportada: lanza error (2 ms)
+
+PASS tests/unit/safe-file-sync.test.js
+  √ escribe los datos y se pueden volver a leer (20 ms)
+  √ no deja el archivo temporal después de guardar (8 ms)
+  √ fuerza el guardado en disco (fsync) antes de reemplazar el archivo (8 ms)
+  √ si el guardado se interrumpe, el archivo anterior queda intacto (65 ms)
+  √ un archivo lleno de ceros da un error claro en vez de un JSON inválido genérico (12 ms)
+
+PASS tests/system/escenarios-rf.system.test.js (13.28 s)
+  CA-01 (RF-03 Caja): abrir turno, registrar movimientos y cerrar con arqueo
+    √ el cierre calcula el saldo esperado y la diferencia (1404 ms)
+    √ rechaza abrir un segundo turno y movimientos inválidos (409 ms)
+    √ el informe X muestra el turno abierto y se puede anular un movimiento (420 ms)
+  CA-02 (RF-02 Clientes): registrar, consultar y editar un cliente
+    √ alta, búsqueda por nombre y edición del cupo de crédito (421 ms)
+    √ no permite documentos duplicados ni cupos negativos (398 ms)
+  CA-03 (RF-01 Ventas + RF-05 Facturas): vender a crédito y consultar la factura
+    √ una venta a crédito queda como cuenta por cobrar y aparece en facturas (405 ms)
+    √ una venta con pagos divididos que no cuadran se rechaza (378 ms)
+    √ el admin puede anular una factura una sola vez (432 ms)
+  CA-04 (RF-06 Configuración): el admin ajusta IVA y moneda
+    √ guarda valores válidos y rechaza los inválidos (395 ms)
+  CA-05 (RF-07 Usuarios): el admin gestiona usuarios
+    √ lista, edita y desactiva un usuario, pero no al admin principal (669 ms)
+  CA-06 (RF-04 Inventario): consultar, ajustar y retirar productos
+    √ ajuste de stock, consulta, estadísticas y baja lógica (440 ms)
+    √ busca productos por texto y filtra los de stock bajo (384 ms)
+
+---------------------|---------|----------|---------|---------|-------------------------------------------------------------
+File                 | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s                                           
+---------------------|---------|----------|---------|---------|-------------------------------------------------------------
+All files            |   73.93 |    54.76 |   65.73 |   82.22 |                                                             
+ database            |   69.69 |    66.66 |      80 |   73.01 |                                                             
+  migrate.js         |   60.78 |    65.21 |      75 |   64.58 | 64-66,94-146                                                
+  safe-file-sync.js  |     100 |       75 |     100 |     100 | 9                                                           
+ server              |   74.41 |     12.5 |      25 |   82.05 |                                                             
+  app.js             |   74.41 |     12.5 |      25 |   82.05 | 41-43,48-49,53-54                                           
+ server/middleware   |     100 |      100 |     100 |     100 |                                                             
+  auth.js            |     100 |      100 |     100 |     100 |                                                             
+ server/routes       |   72.31 |     51.6 |   62.39 |   81.87 |                                                             
+  auth.js            |   76.47 |    72.22 |   66.66 |   83.87 | 19-22,33                                                    
+  cashier.js         |   53.45 |    28.94 |   48.78 |   61.01 | 13-27,57-65,71-81,90-93,108-116,136-137,227-231,251-275,294 
+  config.js          |      75 |     41.3 |      75 |   78.37 | 10-12,45,48,51,54,59                                        
+  customers.js       |   71.11 |    59.61 |   36.84 |   78.94 | 28-29,32-33,36-38,43-44,50-52,114,119-121                   
+  invoices.js        |   78.84 |    53.84 |   66.66 |     100 | 8-18,21-49                                                  
+  products.js        |    82.8 |    55.55 |   88.46 |   96.77 | 134,152-153,177                                             
+  sales.js           |   82.83 |     70.5 |   66.66 |   90.51 | 35,79-84,90,120-122,132                                     
+  users.js           |   80.59 |       65 |     100 |   90.56 | 21,51-54,59                                                 
+ server/services     |     100 |      100 |     100 |     100 |                                                             
+  pricing.service.js |     100 |      100 |     100 |     100 |                                                             
+---------------------|---------|----------|---------|---------|-------------------------------------------------------------
+
+=============================== Coverage summary ===============================
+Statements   : 73.93% ( 709/959 )
+Branches     : 54.76% ( 402/734 )
+Functions    : 65.73% ( 94/143 )
+Lines        : 82.22% ( 657/799 )
+================================================================================
+Test Suites: 5 passed, 5 total
+Tests:       70 passed, 70 total
+Snapshots:   0 total
+Time:        16.177 s
+Ran all test suites.
+
+=============================== Analisis de lo no cubierto ===============================
+Resultado: 82,22 % de lineas (657/799). Cumple el umbral (70 %) y la meta (80 %).
+pricing.service.js y middleware/auth.js estan al 100 % de lineas y ramas.
+
+Archivo           Lineas sin cubrir   Que son                                              Decision
+cashier.js 61 %   13-27, 251-275      Conversion de pagos divididos en moneda extranjera   Riesgo medio. Siguiente iteracion: caso CA-01 con
+                                      dentro del cierre, e informe Z diario                pago en USD y prueba del informe Z
+migrate.js 65 %   94-146              Datos de ejemplo del modo DEMO del instalador         No se prueba: solo corre en instalaciones demo
+customers.js 79 % 28-52, 119-121      Filtros de busqueda (tipo, codigo, ciudad) y         Bajo riesgo, solo lectura. Se cubre con un caso
+                                      errores de la edicion                                de busqueda por filtros
+config.js 78 %    45-59               Validaciones de stock minimo, margenes y entidad     Bajo riesgo: misma regla ya probada con IVA y
+                                      tributaria                                           moneda en CA-04
+app.js 82 %       41-54               Cabeceras de archivos estaticos y fallback del HTML  Es interfaz, cubierta por la prueba manual (plan s.9)
+
+Ramas al 54,76 %: los manejadores con V(G) > 10 (ver B2) tienen muchas ramas defensivas
+(campos opcionales con valor por defecto). Subir esa cifra exige refactorizar POST /api/sales
+y el cierre de caja (siguiente iteracion), no solo agregar pruebas.
