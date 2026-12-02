@@ -1,0 +1,95 @@
+B6 - Control de versiones (2026-12-02)
+
+## git shortlog -sne --all
+    31	James Quintero Mosquera <est_j_quintero@fesc.edu.co>
+     5	estkjmendez-cmyk <Karen.mendez0506@gmail.com>
+     3	DanielSieg456 <julianerazo566@gmail.com>
+
+## Total de commits: 39
+
+## Ramas
+develop
+feature/ci-fallo-provocado
+feature/ci-pipeline
+feature/docs-codificacion
+feature/lista-chequeo
+feature/pruebas-caja-blanca
+feature/pruebas-integracion
+feature/pruebas-sistema
+feature/seguridad-defensiva
+feature/tdd-guardado-seguro
+feature/tdd-precios
+feature/tooling-calidad
+main
+origin/develop
+origin/feature/ci-fallo-provocado
+origin/feature/ci-pipeline
+origin/feature/docs-codificacion
+origin/feature/pruebas-caja-blanca
+origin/feature/pruebas-integracion
+origin/feature/pruebas-sistema
+origin/feature/seguridad-defensiva
+origin/feature/tdd-guardado-seguro
+origin/feature/tdd-precios
+origin/feature/tooling-calidad
+origin/main
+
+## git log --oneline --graph --all
+* ef1711f docs(entrega): lista de chequeo diligenciada con estado y ruta de cada evidencia
+*   015c69e merge: feature/ci-fallo-provocado en develop
+|\  
+| * c5d00fc docs(ci): diagrama de componentes, flujo del pipeline, ejecuciones y reflexion critica (D5-D7)
+| * 5480530 fix(ci): restaurar el umbral de cobertura a 70 % tras el fallo provocado (D6)
+| * 17763f7 test(ci): fallo provocado, umbral de cobertura subido a 90 % para comprobar que el build falla (D6)
+|/  
+*   b7415f5 merge: feature/docs-codificacion en develop
+|\  
+| * 1b80bf3 docs(codificacion): funciones sobre el umbral de complejidad, principios SOLID y tabla de entradas validadas (B2-B4)
+|/  
+*   669b3cb merge: feature/pruebas-caja-blanca en develop
+|\  
+| * 7104089 docs(pruebas): plan de pruebas, tecnicas de caja negra/blanca, casos de aceptacion y trazabilidad
+| * 2693099 test(precios): camino basico de toUsd/fromUsd y particion de amountToBase
+* | 2e5a644 merge: feature/ci-pipeline en develop
+|\| 
+| * 01e52c9 ci: pipeline de GitHub Actions con lint, escaneo de secretos, pruebas y cobertura
+|/  
+*   5ef5942 merge: feature/pruebas-sistema en develop
+|\  
+| * 8b444a0 test(sistema): 6 escenarios de aceptacion por requisito funcional y cobertura 81 %
+|/  
+*   c7a1295 merge: feature/seguridad-defensiva en develop
+|\  
+| * 918e30b fix(seguridad): quitar secreto JWT del codigo y validar claves y roles (DEF-05..07)
+| * 7fcee78 test(seguridad): pruebas en rojo de secreto JWT, cambio de clave y roles (DEF-05..07)
+|/  
+*   37a5f79 merge: feature/pruebas-integracion en develop
+|\  
+| * 29bddfc fix(inventario): kardex registraba el stock anterior ya modificado (DEF-04)
+| * 2f6f595 test(integracion): flujo login-productos-caja-venta con BD en memoria (bottom-up)
+| * 4a6e1f1 refactor(server): separar createApp(db) de index.js para inyectar la BD
+|/  
+*   b84ed4a merge: feature/tdd-guardado-seguro en develop
+|\  
+| * 00f3eee refactor(bd): usar SafeFileSync en la inicializacion de la base (TDD refactor)
+| * 1e4036c feat(bd): adaptador SafeFileSync con guardado atomico (TDD verde)
+| * 619ddc2 test(bd): pruebas en rojo del guardado seguro de la base de datos (TDD)
+|/  
+*   cf4ba90 merge: feature/tdd-precios en develop
+|\  
+| * a9eff04 refactor(ventas): usar pricing.service en la ruta de ventas (TDD refactor)
+| * 5fa1934 feat(precios): servicio de precios y totales que pasa las pruebas (TDD verde)
+| * 0a52639 test(precios): pruebas en rojo del servicio de precios y totales (TDD)
+|/  
+*   86094d2 merge: feature/tooling-calidad en develop
+|\  
+| * 8360b00 fix(lint): corregir los 11 errores de ESLint y registrar fallos de respaldo
+| * 1a56a3d build(calidad): configurar ESLint y Jest con umbral de cobertura del 70 %
+|/  
+* fe72b95 docs: informe técnico y especificaciones del proyecto (Word)
+* f2c87e2 feat(ui): interfaz del punto de venta y módulos del sistema
+* b408084 feat(server): clientes, cartera CxC, devoluciones, reportes y respaldos
+* eb54930 feat(db): base de datos LowDB y script de migración con datos demo
+* a8c4875 feat(server): productos, compras, ventas, caja, facturas y DIAN
+* 881bdac feat(server): servidor Express, autenticación JWT, usuarios y configuración
+* 92ee2a0 chore: configuración inicial del proyecto, Electron y empaquetado
