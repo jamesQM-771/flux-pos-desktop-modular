@@ -15,15 +15,15 @@ Formato basado en IEEE 829 / ISO/IEC/IEEE 29119-3. Cubre los ítems D1, D2, D3 y
 
 | Módulo | Archivo | Requisito funcional |
 |---|---|---|
-| Servicio de precios y monedas | `server/services/pricing.service.js` | RF-01 Ventas |
-| Guardado seguro de la BD | `database/safe-file-sync.js`, `database/migrate.js` | RNF-01 Fiabilidad |
-| Autenticación y roles | `server/middleware/auth.js`, `server/routes/auth.js`, `users.js` | RF-07 Usuarios, RNF-02 Seguridad |
-| Ventas | `server/routes/sales.js` | RF-01 Ventas |
-| Clientes | `server/routes/customers.js` | RF-02 Clientes |
-| Caja (apertura, movimientos, cierre, informe X) | `server/routes/cashier.js` | RF-03 Caja |
-| Inventario y kardex | `server/routes/products.js` | RF-04 Inventario |
-| Facturas | `server/routes/invoices.js` | RF-05 Facturas |
-| Configuración | `server/routes/config.js` | RF-06 Configuración |
+| Servicio de precios y monedas | `server/services/pricing.service.js` | RF-03 Ventas |
+| Guardado seguro de la BD | `database/safe-file-sync.js`, `database/migrate.js` | RNF Confiabilidad |
+| Autenticación y roles | `server/middleware/auth.js`, `server/routes/auth.js`, `users.js` | RF-01 Autenticación, RF-11 Usuarios, RNF Seguridad |
+| Ventas | `server/routes/sales.js` | RF-03 Ventas |
+| Clientes | `server/routes/customers.js` | RF-05 Clientes |
+| Caja (apertura, movimientos, cierre, informe X) | `server/routes/cashier.js` | RF-09 Caja |
+| Inventario y kardex | `server/routes/products.js` | RF-02 Inventario |
+| Facturas | `server/routes/invoices.js` | RF-04 Facturas |
+| Configuración | `server/routes/config.js` | RF-12 Configuración |
 
 **Qué no se prueba (fuera del alcance) y por qué**
 

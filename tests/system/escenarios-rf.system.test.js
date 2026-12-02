@@ -30,7 +30,7 @@ beforeEach(async () => {
 
 afterEach(() => jest.restoreAllMocks());
 
-describe('CA-01 (RF-03 Caja): abrir turno, registrar movimientos y cerrar con arqueo', () => {
+describe('CA-01 (RF-09 Caja): abrir turno, registrar movimientos y cerrar con arqueo', () => {
   test('el cierre calcula el saldo esperado y la diferencia', async () => {
     const abierto = await api.post('/api/cashier/open', { opening_balance: 50000, notes: 'Caja principal' });
     await api.post('/api/cashier/movement', { type: 'income', concept: 'Base extra', amount: 10000 });
@@ -63,7 +63,7 @@ describe('CA-01 (RF-03 Caja): abrir turno, registrar movimientos y cerrar con ar
   });
 });
 
-describe('CA-02 (RF-02 Clientes): registrar, consultar y editar un cliente', () => {
+describe('CA-02 (RF-05 Clientes): registrar, consultar y editar un cliente', () => {
   test('alta, búsqueda por nombre y edición del cupo de crédito', async () => {
     const alta = await api.post('/api/customers', { doc_number: '1090123', full_name: 'Ana Gómez', client_type: 'mayorista' });
     const id = alta.body.customer.id;
@@ -85,7 +85,7 @@ describe('CA-02 (RF-02 Clientes): registrar, consultar y editar un cliente', () 
   });
 });
 
-describe('CA-03 (RF-01 Ventas + RF-05 Facturas): vender a crédito y consultar la factura', () => {
+describe('CA-03 (RF-03 Ventas + RF-04 Facturas): vender a crédito y consultar la factura', () => {
   test('una venta a crédito queda como cuenta por cobrar y aparece en facturas', async () => {
     await api.post('/api/cashier/open', { opening_balance: 0, notes: 'Caja 1' });
     const venta = await api.post('/api/sales', {
@@ -120,7 +120,7 @@ describe('CA-03 (RF-01 Ventas + RF-05 Facturas): vender a crédito y consultar l
   });
 });
 
-describe('CA-04 (RF-06 Configuración): el admin ajusta IVA y moneda', () => {
+describe('CA-04 (RF-12 Configuración): el admin ajusta IVA y moneda', () => {
   test('guarda valores válidos y rechaza los inválidos', async () => {
     const ok = await api.put('/api/config', { iva_rate: '5', currency: 'USD' });
     const malaMoneda = await api.put('/api/config', { currency: 'EUR' });
@@ -132,7 +132,7 @@ describe('CA-04 (RF-06 Configuración): el admin ajusta IVA y moneda', () => {
   });
 });
 
-describe('CA-05 (RF-07 Usuarios): el admin gestiona usuarios', () => {
+describe('CA-05 (RF-11 Usuarios): el admin gestiona usuarios', () => {
   test('lista, edita y desactiva un usuario, pero no al admin principal', async () => {
     const alta = await api.post('/api/users', { username: 'bodega', full_name: 'Bodega', password: 'bodega1', role: 'warehouse' });
     const id = alta.body.user_id;
@@ -149,7 +149,7 @@ describe('CA-05 (RF-07 Usuarios): el admin gestiona usuarios', () => {
   });
 });
 
-describe('CA-06 (RF-04 Inventario): consultar, ajustar y retirar productos', () => {
+describe('CA-06 (RF-02 Inventario): consultar, ajustar y retirar productos', () => {
   test('ajuste de stock, consulta, estadísticas y baja lógica', async () => {
     const ajuste = await api.patch('/api/products/1/stock', { quantity: -2, notes: 'Merma' });
     const negativo = await api.patch('/api/products/1/stock', { quantity: -10 });
