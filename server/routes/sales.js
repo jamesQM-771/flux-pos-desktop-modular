@@ -191,7 +191,9 @@ router.post('/', authenticate, (req, res) => {
           total: line.subtotal + lineIva,
         })
         .write();
-      const newStock = line.product.stock - line.quantity;
+      // lowdb devuelve el mismo objeto que assign() modifica: guardar el stock antes (DEF-04).
+      const beforeStock = line.product.stock;
+      const newStock = beforeStock - line.quantity;
       db.get('products')
         .find({ id: line.product.id })
         .assign({ stock: newStock, updated_at: new Date().toISOString() })
@@ -203,7 +205,7 @@ router.post('/', authenticate, (req, res) => {
           product_id: line.product.id,
           type: 'sale',
           quantity: -line.quantity,
-          before_stock: line.product.stock,
+          before_stock: beforeStock,
           after_stock: newStock,
           reference_id: invoiceId,
           reference_type: 'invoice',

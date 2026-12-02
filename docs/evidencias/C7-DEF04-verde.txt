@@ -1,0 +1,4 @@
+PASS tests/unit/pricing.service.test.js
+PASS tests/unit/safe-file-sync.test.js
+PASS tests/integration/flujo-venta.integration.test.js (10.226 s)
+Tests:       39 passed, 39 total
