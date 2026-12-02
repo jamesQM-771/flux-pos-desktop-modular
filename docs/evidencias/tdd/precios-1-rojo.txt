@@ -1,0 +1,21 @@
+FAIL tests/unit/pricing.service.test.js
+  ● Test suite failed to run
+
+    Cannot find module '../../server/services/pricing.service' from 'tests/unit/pricing.service.test.js'
+
+    [0m [90m  6 |[39m   computeUnitPrice[33m,[39m
+     [90m  7 |[39m   calcularTotales[33m,[39m
+    [31m[1m>[22m[39m[90m  8 |[39m } [33m=[39m require([32m'../../server/services/pricing.service'[39m)[33m;[39m
+     [90m    |[39m     [31m[1m^[22m[39m
+     [90m  9 |[39m
+     [90m 10 |[39m [36mconst[39m [33mFX[39m [33m=[39m { copPerUsd[33m:[39m [35m4000[39m[33m,[39m vesPerUsd[33m:[39m [35m40[39m }[33m;[39m
+     [90m 11 |[39m[0m
+
+      at Resolver._throwModNotFoundError (node_modules/jest-resolve/build/resolver.js:427:11)
+      at Object.require (tests/unit/pricing.service.test.js:8:5)
+
+Test Suites: 1 failed, 1 total
+Tests:       0 total
+Snapshots:   0 total
+Time:        1.849 s
+Ran all test suites.
